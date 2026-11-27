@@ -7,11 +7,11 @@ using System.Xml.Linq;
 namespace MonogameLibrary.Tilemaps
 {
     /// <summary>
-    /// A 2D grid of tiles. 
+    /// A 2D grid of tiles
     /// </summary>
     /// 
     /// <remarks>
-    /// Can be a single tile layer or multiple stacked layers.
+    /// Can be a single tile layer or multiple stacked layers
     /// </remarks>
     public class Tilemap
     {
@@ -27,7 +27,6 @@ namespace MonogameLibrary.Tilemaps
         public int Count => Columns * Rows;
         public int WidthInPixels => Columns * TileWidth;
         public int HeightInPixels => Rows * TileHeight;
-
 
         #endregion Properties
 
@@ -66,13 +65,23 @@ namespace MonogameLibrary.Tilemaps
         }
 
 
+        public void FromIDs(string layerName, int[] tilesetIDs)
+        {
+            for (int i = 0; i < tilesetIDs.Length; i++)
+            {
+                Point index = TileNumToIndex(i);
+                SetTile(layerName, tilesetIDs[i], index.X, index.Y);
+            }
+        }
+
+
         /// <summary>
         /// Load tiles from an xml file
         /// </summary>
         /// <param name="content"></param>
         /// <param name="fileName"></param>
         /// <returns></returns>
-        public void LoadLevelFromFile(ContentManager content, string fileName)
+        public void FromFile(ContentManager content, string fileName)
         {
             string path = Path.Combine(content.RootDirectory, fileName);
 
@@ -168,8 +177,6 @@ namespace MonogameLibrary.Tilemaps
         //}
 
 
-
-
         public void AddLayer<T>(string name) where T : TilemapLayer
         {
             if (TilemapLayers.ContainsKey(name))
@@ -185,11 +192,11 @@ namespace MonogameLibrary.Tilemaps
                 TilemapTileLayer layer = new TilemapTileLayer(name, Position, TileWidth, TileHeight, Columns, Rows, Tileset);
                 TilemapLayers.Add(name, layer);
             }
-            else if (type == typeof(TilemapEntityLayer))
-            {
-                TilemapEntityLayer layer = new TilemapEntityLayer(name, Position);
-                TilemapLayers.Add(name, layer);
-            }
+            //else if (type == typeof(TilemapEntityLayer))
+            //{
+            //    TilemapEntityLayer layer = new TilemapEntityLayer(name, Position);
+            //    TilemapLayers.Add(name, layer);
+            //}
         }
 
 
@@ -214,15 +221,15 @@ namespace MonogameLibrary.Tilemaps
         }
 
 
-        /// <summary>
-        /// Remove a layer from the tilemap
-        /// </summary>
-        /// <param name="layerEnum">Name of layer as defined in enum of layers</param>
-        /// <returns>True if layer is successfully removed</returns>
-        public bool RemoveLayer(Enum layerEnum)
-        {
-            return RemoveLayer(layerEnum.ToString());
-        }
+        ///// <summary>
+        ///// Remove a layer from the tilemap
+        ///// </summary>
+        ///// <param name="layerEnum">Name of layer as defined in enum of layers</param>
+        ///// <returns>True if layer is successfully removed</returns>
+        //public bool RemoveLayer(Enum layerEnum)
+        //{
+        //    return RemoveLayer(layerEnum.ToString());
+        //}
 
 
         /// <summary>
@@ -236,15 +243,15 @@ namespace MonogameLibrary.Tilemaps
         }
 
 
-        /// <summary>
-        /// Get layer with specified enum name
-        /// </summary>
-        /// <param name="layerEnum">Name of layer as defined by enum of layers</param>
-        /// <returns>Layer of specified enum name</returns>
-        public TilemapLayer GetLayer(Enum layerEnum)
-        {
-            return GetLayer(layerEnum.ToString());
-        }
+        ///// <summary>
+        ///// Get layer with specified enum name
+        ///// </summary>
+        ///// <param name="layerEnum">Name of layer as defined by enum of layers</param>
+        ///// <returns>Layer of specified enum name</returns>
+        //public TilemapLayer GetLayer(Enum layerEnum)
+        //{
+        //    return GetLayer(layerEnum.ToString());
+        //}
 
 
         public T GetLayer<T>(string name) where T : TilemapLayer
@@ -315,23 +322,23 @@ namespace MonogameLibrary.Tilemaps
         }
 
 
-        /// <summary>
-        /// Set the tile at the specified index
-        /// </summary>
-        /// <param name="tilemapLayer"></param>
-        /// <param name="tile"></param>
-        /// <param name="row"></param>
-        /// <param name="column"></param>
-        public void SetTile(Enum layerEnum, int tilesetID, int row, int column)
-        {
-            GetLayer<TilemapTileLayer>(layerEnum.ToString()).SetTile(row, column, tilesetID);
-        }
+        ///// <summary>
+        ///// Set the tile at the specified index
+        ///// </summary>
+        ///// <param name="tilemapLayer"></param>
+        ///// <param name="tile"></param>
+        ///// <param name="row"></param>
+        ///// <param name="column"></param>
+        //public void SetTile(Enum layerEnum, int tilesetID, int row, int column)
+        //{
+        //    GetLayer<TilemapTileLayer>(layerEnum.ToString()).SetTile(row, column, tilesetID);
+        //}
 
 
         /// <summary>
         /// Set the tile at the specified index
         /// </summary>
-        /// <param name="tilemapLayer"></param>
+        /// <param name="layer"></param>
         /// <param name="tilesetID"></param>
         /// <param name="column"></param>
         /// <param name="column"></param>
@@ -347,27 +354,13 @@ namespace MonogameLibrary.Tilemaps
 
 
 
-        #region TileEntities
-
-        public TileEntity GetTileEntity(Point index, string layer)
-        {
-            TilemapEntityLayer entLayer = GetLayer<TilemapEntityLayer>(layer);
-            return entLayer.GetEntity(index);
-        }
-
-
-        public TileEntity GetTileEntity(int xIndex, int yIndex, string layer)
-        {
-            return GetLayer<TilemapEntityLayer>(layer).GetEntity(xIndex, yIndex);
-        }
-
-        #endregion TileEntities
-
-
-
-
-
         #region Util
+        public Point TileNumToIndex(int tileNum)
+        {
+            return new Point(tileNum % Columns, tileNum / Columns);
+        }
+      
+
 
         /// <summary>
         /// Get the world position of a tile from it's index in the tilemap
@@ -393,6 +386,56 @@ namespace MonogameLibrary.Tilemaps
 
             return new Point(xPosOffset / TileWidth, YPosOffset / TileWidth);
         }
+
+        /// <summary>
+        /// Allign the centre of the tilemap with specified point
+        /// </summary>
+        /// <param name="target">Point to centre tilemap on</param>
+        public void CentreOnPoint(Point target)
+        {
+            Position = new Vector2(target.X - WidthInPixels / 2, target.Y - HeightInPixels / 2);
+        }
+
+
+        /// <summary>
+        /// Gets the index of all eight tiles immediately surrounding the given tile index
+        /// </summary>
+        /// <param name="index">Index of the tile whose neighbours we want</param>
+        /// <returns>A list of the tile indexes of all neighbouring tiles</returns>
+        public List<Point> GetAdjacentIndexes(Point index)
+        {
+            List<Point> neighbours = new List<Point>();
+
+            for (int x = index.X - 1; x <= index.X + 1; x++)
+            {
+                for (int y = index.Y - 1; x <= index.Y + 1; y++)
+                {
+                    if (x != 0 && y != 0)
+                    {
+                        neighbours.Add(new Point(x, y));
+                    }
+                }
+            }
+            return neighbours;
+        }
+
+
+        /// <summary>
+        /// Gets the indexes directly above, below, left and right of the specified tile
+        /// </summary>
+        /// <param name="index"></param>
+        /// <returns></returns>
+        public List<Point> GetAdjacentCardinalIndexes(Point index)
+        {
+            return
+            [
+              new Point(index.X, index.Y - 1), // Up
+              new Point(index.X + 1, index.Y), // Right
+              new Point(index.X, index.Y + 1), // Down
+              new Point(index.X - 1, index.Y), // Left
+            ];
+        }
+
 
         #endregion Util
     }

@@ -68,7 +68,7 @@
         {
             foreach (Entity entity in Entities)
             {
-                if (entity.IsEnabled)
+                if (entity.IsVisible)
                 {
                     entity.Draw(spriteBatch);
                 }

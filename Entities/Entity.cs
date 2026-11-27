@@ -1,12 +1,13 @@
-﻿using MonogameLibrary.Maths;
-
-namespace MonogameLibrary.Entities
+﻿namespace MonogameLibrary.Entities
 {
     /// <summary>
     /// An object in the game world with a position and bounding box
     /// </summary>
     public abstract class Entity
     {
+        // Name for this type of entity
+        public string Name { get; private set; }
+
         // World position
         public Vector2 Position;
 
@@ -19,6 +20,7 @@ namespace MonogameLibrary.Entities
         public Point Size => new Point(Width, Height);
 
         public bool IsEnabled { get; set; } = true;
+        public bool IsVisible{ get; set; } = true;
 
 
         public Rectangle Bounds
@@ -33,8 +35,9 @@ namespace MonogameLibrary.Entities
         /// <summary>
         /// Create a new entity
         /// </summary>
-        public Entity()
+        public Entity(string tag)
         {
+            Name = tag;
             Position = Vector2.Zero;
         }
 
@@ -43,8 +46,9 @@ namespace MonogameLibrary.Entities
         /// Creates a new entity at specified position
         /// </summary>
         /// <param name="position">World position to create entity</param>
-        public Entity(Vector2 position)
+        public Entity(string name, Vector2 position)
         {
+            Name = name; 
             Position = position;
         }
 
@@ -55,8 +59,9 @@ namespace MonogameLibrary.Entities
         /// <param name="position">World position</param>
         /// <param name="width">Width in pixels</param>
         /// <param name="height">Height in pixels</param>
-        public Entity(Vector2 position, int width, int height)
+        public Entity(string name, Vector2 position, int width, int height)
         {
+            Name = name;
             Position = position;
             Width = width;
             Height = height;

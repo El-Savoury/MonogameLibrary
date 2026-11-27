@@ -1,11 +1,10 @@
-﻿using MonogameLibrary.Collisions;
-using MonogameLibrary.Graphics;
+﻿using MonogameLibrary.Graphics;
 using MonogameLibrary.Utilities;
 
 namespace MonogameLibrary.Tilemaps
 {
     /// <summary>
-    /// Stores info we can use to define different tile types.
+    /// Stores info we can use to define different tile types
     /// </summary>
     /// 
     /// <remarks>
@@ -13,7 +12,7 @@ namespace MonogameLibrary.Tilemaps
     /// tiles, so each tile in our map references a template (e.g GrassTileTemplate, WaterTileTemplate) 
     /// rather than storing the same data in every tile instance.
     /// </remarks>
-    public struct TileTemplate
+    public readonly struct TileTemplate
     {
         public int TilesetID { get; }
         public Rectangle Bounds { get; }
@@ -25,8 +24,8 @@ namespace MonogameLibrary.Tilemaps
         public TileTemplate(int tilesetID)
         {
             TilesetID = tilesetID;
-            Collision = TileCollision.None;
             Rotation = CardinalDir.Up;
+            Collision = TileCollision.None;       
         }
 
 

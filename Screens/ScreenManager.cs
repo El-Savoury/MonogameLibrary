@@ -81,9 +81,6 @@ namespace MonogameLibrary.Screens
         /// <summary>
         /// Updates all screens
         /// </summary>
-        /// <remarks>
-        /// Updates active screen first and continues down through stack of screens
-        /// </remarks>
         /// <param name="gameTime"></param>
         public void UpdateScreens(GameTime gameTime)
         {
@@ -110,9 +107,6 @@ namespace MonogameLibrary.Screens
         /// <summary>
         /// Draws all screens
         /// </summary>
-        /// <remarks>
-        /// Draws active screen first and continues down through stack of screens
-        /// </remarks>
         /// <param name="graphicsDevice"></param>
         /// <param name="spriteBatch"></param>
         public void DrawScreens(GraphicsDevice graphicsDevice, SpriteBatch spriteBatch, Rectangle renderDestination)
@@ -129,7 +123,6 @@ namespace MonogameLibrary.Screens
             // Reset draw target to back buffer
             graphicsDevice.SetRenderTarget(null);
             graphicsDevice.Clear(Color.Black);
-
 
             // Draw all screens to backbuffer
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);

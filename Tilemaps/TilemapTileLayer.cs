@@ -1,5 +1,6 @@
 ﻿using MonogameLibrary.Graphics;
 using MonogameLibrary.Utilities;
+using System.Globalization;
 using System.Net.NetworkInformation;
 
 namespace MonogameLibrary.Tilemaps
@@ -133,6 +134,22 @@ namespace MonogameLibrary.Tilemaps
         {
             Tile tile = Tile.FromTemplate(Tileset.TileTemplates[tilesetID]);
             Tiles[column, row] = tile;
+        }
+
+
+        /// <summary>
+        /// Fills this layer with a single tile type
+        /// </summary>
+        /// <param name="tilesetID">Tileset ID of tile to fill this layer with</param>
+        public void Fill(int tilesetID)
+        {
+            for (int x = 0; x < Columns; x++)
+            {
+                for (int y = 0; y < Rows; y++)
+                {
+                    SetTile(x, y, tilesetID);
+                }
+            }
         }
 
         #endregion Util

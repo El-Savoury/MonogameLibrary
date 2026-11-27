@@ -25,17 +25,17 @@
         }
 
 
-        public void SetAnimation(string animationName)
+        public void SetAnimation(string animationName, int currentFrame = 0)
         {
-            Animation animation = _spritesheet.GetAnimation(animationName);
-            AnimationController = new AnimationController(animation);
+            _animation = _spritesheet.GetAnimation(animationName);
+            SetCurrentFrame(currentFrame);
         }
 
 
         public void SetCurrentFrame(int frameIndex)
         {
             AnimationController.CurrentFrameIndex = frameIndex;
+            Region = AnimationController.CurrentFrame.Region;
         }
-
     }
 }

@@ -21,13 +21,13 @@
 
         #region Init
 
-        public DynamicEntity() : base()
+        public DynamicEntity(string tag) : base(tag)
         {
             Velocity = Vector2.Zero;
         }
 
 
-        public DynamicEntity(Vector2 position, Vector2 velocity) : base(position)
+        public DynamicEntity(string tag, Vector2 position, Vector2 velocity) : base(tag, position)
         {
             Velocity = velocity;
         }

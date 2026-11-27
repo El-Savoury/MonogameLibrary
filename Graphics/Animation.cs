@@ -5,7 +5,7 @@
         #region Properties
 
         public List<AnimationFrame> Frames { get; set; }
-        public bool IsLooping { get; set; } = false;
+        public bool IsLooping { get; set; } = true;
         public bool IsReversed { get; set; } = false;
         public bool IsPingPong { get; set; } = false;
 

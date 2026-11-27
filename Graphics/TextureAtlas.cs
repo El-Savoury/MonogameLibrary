@@ -151,18 +151,18 @@ namespace MonogameLibrary.Graphics
         }
 
 
-        /// <summary>
-        /// Add a region to the texture atlas
-        /// </summary>
-        /// <param name="regionEnum">Name of region as defined in an enum of regions</param>
-        /// <param name="x">Top left xpos of region</param>
-        /// <param name="y">Top left yPos of region</param>
-        /// <param name="width">Width of region in pixels</param>
-        /// <param name="height">Height of region in pixels</param>
-        public void AddRegion(Enum regionEnum, int x, int y, int width, int height)
-        {
-            AddRegion(regionEnum.ToString(), x, y, width, height);
-        }
+        ///// <summary>
+        ///// Add a region to the texture atlas
+        ///// </summary>
+        ///// <param name="regionEnum">Name of region as defined in an enum of regions</param>
+        ///// <param name="x">Top left xpos of region</param>
+        ///// <param name="y">Top left yPos of region</param>
+        ///// <param name="width">Width of region in pixels</param>
+        ///// <param name="height">Height of region in pixels</param>
+        //public void AddRegion(Enum regionEnum, int x, int y, int width, int height)
+        //{
+        //    AddRegion(regionEnum.ToString(), x, y, width, height);
+        //}
 
 
         public bool RemoveRegion(string name)
@@ -171,10 +171,10 @@ namespace MonogameLibrary.Graphics
         }
 
 
-        public bool RemoveRegion(Enum regionEnum)
-        {
-            return _regionsByName.Remove(regionEnum.ToString());
-        }
+        //public bool RemoveRegion(Enum regionEnum)
+        //{
+        //    return _regionsByName.Remove(regionEnum.ToString());
+        //}
 
 
         public TextureRegion GetRegion(string name)
@@ -183,10 +183,10 @@ namespace MonogameLibrary.Graphics
         }
 
 
-        public TextureRegion GetRegion(Enum regionEnum)
-        {
-            return _regionsByName[regionEnum.ToString()];
-        }
+        //public TextureRegion GetRegion(Enum regionEnum)
+        //{
+        //    return _regionsByName[regionEnum.ToString()];
+        //}
 
 
         public TextureRegion GetRegion(int index)
@@ -201,15 +201,15 @@ namespace MonogameLibrary.Graphics
         }
 
 
-        public int GetRegionIndex(string name)
-        {
-            for (int i = 0; i < _regionsByIndex.Count; i++)
-            {
-                if (_regionsByIndex[i] == _regionsByName[name]) { return i; }
-            }
+        //public int GetRegionIndex(string name)
+        //{
+        //    for (int i = 0; i < _regionsByIndex.Count; i++)
+        //    {
+        //        if (_regionsByIndex[i] == _regionsByName[name]) { return i; }
+        //    }
 
-            return -1;
-        }
+        //    return -1;
+        //}
 
         #endregion Utility
     }

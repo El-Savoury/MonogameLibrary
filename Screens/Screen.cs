@@ -28,7 +28,7 @@ namespace MonogameLibrary.Screens
         #region rInit
 
         /// <summary>
-        /// 
+        /// Creates a new screen
         /// </summary>
         /// <param name="graphics"></param>
         /// <param name="width"></param>
@@ -83,7 +83,7 @@ namespace MonogameLibrary.Screens
         #region rDraw
 
         ///// <summary>
-        ///// 
+        ///// Draws this screen
         ///// </summary>
         ///// <param name="graphicsDevice"></param>
         ///// <param name="spriteBatch"></param>
@@ -94,7 +94,7 @@ namespace MonogameLibrary.Screens
 
 
         /// <summary>
-        /// Start a spritebatch for this screen using specified spritebatch options
+        /// Starts a spritebatch for this screen using specified spritebatch options
         /// </summary>
         /// <param name="spriteBatch"></param>
         /// <param name="options"></param>
@@ -109,7 +109,7 @@ namespace MonogameLibrary.Screens
         
 
         /// <summary>
-        /// End the spritebatch for this screen
+        /// Ends the spritebatch for this screen
         /// </summary>
         /// <param name="spriteBatch"></param>
         public virtual void EndSpriteBatch(SpriteBatch spriteBatch)

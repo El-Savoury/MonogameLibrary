@@ -4,10 +4,10 @@
     {
         #region Members
 
-        private readonly Animation animation;
-        private int playDirection;
-        private int remainingFrames;
-        private TimeSpan elapsedTime = TimeSpan.Zero;
+        private readonly Animation _animation;
+        private int _playDirection;
+        private int _remainingFrames;
+        private TimeSpan _elapsedTime = TimeSpan.Zero;
 
 
         public float PlaySpeed { get; set; }
@@ -17,13 +17,13 @@
         public bool IsLooping { get; set; }
         public bool IsReversed
         {
-            get { return playDirection == -1; }
+            get { return _playDirection == -1; }
 
-            set { playDirection = value ? -1 : 1; }
+            set { _playDirection = value ? -1 : 1; }
         }
         public int CurrentFrameIndex { get; set; }
-        public AnimationFrame CurrentFrame => animation.Frames[CurrentFrameIndex];
-        public int TotalNumOfFrames => animation.Frames.Count - 1;
+        public AnimationFrame CurrentFrame => _animation.Frames[CurrentFrameIndex];
+        public int TotalNumOfFrames => _animation.Frames.Count - 1;
 
         #endregion Members
 
@@ -38,16 +38,16 @@
         /// <param name="anim">Animation to control</param>
         public AnimationController(Animation anim)
         {
-            animation = anim;
-            IsReversed = animation.IsReversed;
-            IsPingPong = animation.IsPingPong;
-            IsLooping = animation.IsLooping;
+            _animation = anim;
+            IsReversed = _animation.IsReversed;
+            IsPingPong = _animation.IsPingPong;
+            IsLooping = _animation.IsLooping;
 
             PlaySpeed = 1.0f;
-            playDirection = IsReversed ? -1 : 1;
+            _playDirection = IsReversed ? -1 : 1;
 
             // A ping pong animation has double the number of frames to display than a standard animation
-            remainingFrames = IsPingPong ? TotalNumOfFrames * 2 : TotalNumOfFrames;
+            _remainingFrames = IsPingPong ? TotalNumOfFrames * 2 : TotalNumOfFrames;
 
             // Start playing by default
             Play();
@@ -69,11 +69,11 @@
         {
             if (!IsPlaying || IsPaused) { return; }
 
-            elapsedTime += gameTime.ElapsedGameTime;
+            _elapsedTime += gameTime.ElapsedGameTime;
 
-            if (elapsedTime * PlaySpeed >= CurrentFrame.Duration)
+            if (_elapsedTime * PlaySpeed >= CurrentFrame.Duration)
             {
-                elapsedTime -= CurrentFrame.Duration / PlaySpeed;
+                _elapsedTime -= CurrentFrame.Duration / PlaySpeed;
 
                 if (!UpdateCurrentFrame())
                 {
@@ -88,7 +88,7 @@
         /// </summary>
         public bool UpdateCurrentFrame()
         {
-            int nextIndex = CurrentFrameIndex + playDirection;
+            int nextIndex = CurrentFrameIndex + _playDirection;
             bool reachedEnd = nextIndex < 0 || nextIndex > TotalNumOfFrames;
 
             if (reachedEnd)
@@ -98,8 +98,8 @@
                     if (IsPingPong)
                     {
                         // Reverse play direction
-                        playDirection = -playDirection;
-                        CurrentFrameIndex += playDirection;
+                        _playDirection = -_playDirection;
+                        CurrentFrameIndex += _playDirection;
                     }
                     else
                     {
@@ -109,22 +109,22 @@
                 }
                 else
                 {
-                    remainingFrames--;
+                    _remainingFrames--;
 
                     // If all frames have been shown end the animation
-                    if (remainingFrames <= 0)
+                    if (_remainingFrames <= 0)
                     {
                         return false;
                     }
 
-                    playDirection = -playDirection;
-                    CurrentFrameIndex += playDirection;
+                    _playDirection = -_playDirection;
+                    CurrentFrameIndex += _playDirection;
                 }
             }
             else
             {
-                remainingFrames--;
-                CurrentFrameIndex += playDirection;
+                _remainingFrames--;
+                CurrentFrameIndex += _playDirection;
             }
 
             return true;
@@ -224,13 +224,13 @@
 
         public void Reset()
         {
-            IsReversed = animation.IsReversed;
-            IsPingPong = animation.IsPingPong;
-            IsLooping = animation.IsLooping;
+            IsReversed = _animation.IsReversed;
+            IsPingPong = _animation.IsPingPong;
+            IsLooping = _animation.IsLooping;
             IsPingPong = false;
             PlaySpeed = 1.0f;
             CurrentFrameIndex = IsReversed ? TotalNumOfFrames : 0;
-            remainingFrames = IsPingPong ? TotalNumOfFrames * 2 : TotalNumOfFrames;
+            _remainingFrames = IsPingPong ? TotalNumOfFrames * 2 : TotalNumOfFrames;
         }
 
         #endregion Utility

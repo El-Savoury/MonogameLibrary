@@ -1,7 +1,7 @@
 ﻿using MonogameLibrary.Assets;
 using MonogameLibrary.Input;
 
-namespace MonogameLibrary
+namespace MonogameLibrary.CoreEngine
 {
     /// <summary>
     /// Entry point into the program
