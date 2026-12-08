@@ -6,7 +6,7 @@
     public abstract class Entity
     {
         // Name for this type of entity
-        public string Name { get; private set; }
+        public string Tag { get; private set; }
 
         // World position
         public Vector2 Position;
@@ -37,7 +37,7 @@
         /// </summary>
         public Entity(string tag)
         {
-            Name = tag;
+            Tag = tag;
             Position = Vector2.Zero;
         }
 
@@ -48,7 +48,7 @@
         /// <param name="position">World position to create entity</param>
         public Entity(string name, Vector2 position)
         {
-            Name = name; 
+            Tag = name; 
             Position = position;
         }
 
@@ -61,7 +61,7 @@
         /// <param name="height">Height in pixels</param>
         public Entity(string name, Vector2 position, int width, int height)
         {
-            Name = name;
+            Tag = name;
             Position = position;
             Width = width;
             Height = height;
